@@ -1,0 +1,29 @@
+{
+  "name": "finito-site",
+  "version": "1.0.0",
+  "description": "Site officiel de FINITO.cash — application de budget personnel.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "tsx scripts/build.tsx",
+    "preview": "tsx scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit && tsx scripts/lint.ts",
+    "test": "tsx scripts/build.tsx --quiet && tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3"
+  }
+}

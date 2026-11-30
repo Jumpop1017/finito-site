@@ -1,0 +1,86 @@
+# Vérifie le site à chaque push et pull request, et le publie sur GitHub Pages depuis la branche main.
+name: Site FINITO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Valeurs publiques, réglées dans Settings → Secrets and variables → Actions → Variables.
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      PRIVACY_EMAIL: ${{ vars.PRIVACY_EMAIL }}
+      FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+      FORM_PROVIDER: ${{ vars.FORM_PROVIDER }}
+      APP_STORE_URL: ${{ vars.APP_STORE_URL }}
+      PLAY_STORE_URL: ${{ vars.PLAY_STORE_URL }}
+      BANK_SYNC: ${{ vars.BANK_SYNC }}
+      PRICING_TEXT: ${{ vars.PRICING_TEXT }}
+      PUBLISHER_NAME: ${{ vars.PUBLISHER_NAME }}
+      PUBLISHER_STATUS: ${{ vars.PUBLISHER_STATUS }}
+      PUBLISHER_ADDRESS: ${{ vars.PUBLISHER_ADDRESS }}
+      PUBLISHER_SIRET: ${{ vars.PUBLISHER_SIRET }}
+      PUBLISHER_VAT: ${{ vars.PUBLISHER_VAT }}
+      PUBLISHER_PHONE: ${{ vars.PUBLISHER_PHONE }}
+      PUBLICATION_DIRECTOR: ${{ vars.PUBLICATION_DIRECTOR }}
+      MEDIATOR_NAME: ${{ vars.MEDIATOR_NAME }}
+      MEDIATOR_URL: ${{ vars.MEDIATOR_URL }}
+      HOST_NAME: ${{ vars.HOST_NAME }}
+      HOST_ADDRESS: ${{ vars.HOST_ADDRESS }}
+      HOST_PHONE: ${{ vars.HOST_PHONE }}
+      HOST_CONTACT: ${{ vars.HOST_CONTACT }}
+      SOCIAL_INSTAGRAM: ${{ vars.SOCIAL_INSTAGRAM }}
+      SOCIAL_TIKTOK: ${{ vars.SOCIAL_TIKTOK }}
+      SOCIAL_X: ${{ vars.SOCIAL_X }}
+      SOCIAL_LINKEDIN: ${{ vars.SOCIAL_LINKEDIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+      - name: Installer les dépendances
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Lint et vérification TypeScript
+        run: npm run lint
+      - name: Tests (compilation comprise)
+        run: npm test
+      - name: Compilation de production
+        run: npm run build
+      - name: Préparer GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+      - name: Envoyer le site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

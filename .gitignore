@@ -1,0 +1,19 @@
+# Dépendances et compilation
+node_modules/
+dist/
+.build/
+
+# Variables locales (ne jamais publier)
+.env
+.env.*
+!.env.example
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*

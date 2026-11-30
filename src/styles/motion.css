@@ -1,0 +1,101 @@
+/* ------------------------------------------------------------------ */
+/* Mouvement : apparitions, transitions de pages, réduction            */
+/* ------------------------------------------------------------------ */
+
+/* Apparitions : uniquement si le script est là (sinon tout reste visible). */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 700ms var(--ease) var(--d, 0ms),
+    transform 900ms var(--ease) var(--d, 0ms);
+}
+.js .reveal--rise {
+  transform: translate3d(0, 48px, 0) scale(0.97);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Les éléments à parallaxe gardent leur décalage une fois apparus. */
+.js .reveal.is-in[data-parallax] {
+  transform: translate3d(0, var(--py, 0), 0);
+}
+.js .hero__phone.reveal.is-in {
+  transform: translate3d(0, var(--py, 0), 0);
+}
+.js .float.reveal {
+  transform: translate3d(0, 22px, 0) scale(0.92);
+}
+.js .float.reveal.is-in {
+  transform: translate3d(calc(var(--tx, 0) * -14px), calc(var(--py, 0) + var(--ty, 0) * -14px), 0);
+  transition:
+    opacity 700ms var(--ease) var(--d, 0ms),
+    transform 500ms var(--ease);
+}
+
+/* Transitions entre pages (navigateurs compatibles : fondu et léger glissement). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 220ms var(--ease-soft) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 380ms var(--ease) both;
+}
+.header {
+  view-transition-name: header;
+}
+::view-transition-group(header) {
+  animation-duration: 0s;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Mobile : parallaxe et animations allégées. */
+@media (max-width: 767px) {
+  .float__card,
+  .ring__wave--back {
+    animation: none;
+  }
+  .orb {
+    filter: blur(50px);
+  }
+}
+
+/* Réduction des animations demandée par l'utilisateur. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .phone {
+    transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

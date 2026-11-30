@@ -1,0 +1,11 @@
+/*
+ * FINITO — feuille de style du site.
+ * Palette, rayons et typographie repris de l'app (finito-v2/src/theme/index.ts) :
+ * fond 182B24 · cartes 294438 · accent D6C5A3 · texte F4EFE5 · positif 35A875 · attention DDAA4E · négatif D9675B.
+ */
+@import './base.css';
+@import './layout.css';
+@import './app-ui.css';
+@import './home.css';
+@import './pages.css';
+@import './motion.css';
