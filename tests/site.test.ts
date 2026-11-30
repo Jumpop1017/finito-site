@@ -20,6 +20,10 @@ const PAGES = [
   '/mentions-legales/',
 ];
 
+// Sous-dossier éventuel (GitHub Pages sans domaine) : retiré des liens avant de les vérifier.
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/+$/, '').replace(/^(?!\/)(.+)/, '/$1');
+const stripBase = (link: string) => (BASE && link.startsWith(BASE) ? link.slice(BASE.length) || '/' : link);
+
 const read = (path: string) => readFileSync(join(DIST, path.endsWith('/') ? `${path}index.html` : path), 'utf8');
 const all = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1]);
 
@@ -69,7 +73,7 @@ test('liens internes et ancres valides', () => {
   const ids = new Map(PAGES.map((p) => [p, new Set(all(read(p), /\sid="([^"]+)"/g))]));
   for (const page of [...PAGES, '404.html']) {
     const html = read(page);
-    for (const link of all(html, /href="(\/[^"]*)"/g)) {
+    for (const link of all(html, /href="(\/[^"]*)"/g).map(stripBase)) {
       const [path, hash] = link.split('#');
       const target = path || page;
       if (/\.(png|css|js|webmanifest|woff2?|xml|txt)$/.test(path)) {
