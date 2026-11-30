@@ -1,3 +1,14 @@
+.privacy-point__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
 /* ------------------------------------------------------------------ */
 /* Héros                                                               */
 /* ------------------------------------------------------------------ */
@@ -202,60 +213,6 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Problèmes                                                           */
-/* ------------------------------------------------------------------ */
-.problems {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.problem {
-  padding: 28px;
-  border-radius: var(--r-card);
-  border: 1px solid var(--line);
-  background: rgba(29, 50, 41, 0.55);
-  transition:
-    transform var(--slow) var(--ease),
-    border-color var(--slow) var(--ease),
-    background-color var(--slow) var(--ease);
-}
-.problem:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-}
-.problem h3 {
-  margin: 18px 0 8px;
-  font-size: 1.25rem;
-}
-.problem p {
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-.problem__icon,
-.privacy-point__icon,
-.tile__icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
-  background: var(--tint);
-  border: 1px solid var(--line);
-  color: var(--accent);
-}
-.problem--answer {
-  border-color: rgba(53, 168, 117, 0.45);
-  background: linear-gradient(150deg, rgba(53, 168, 117, 0.18), rgba(41, 68, 56, 0.6));
-}
-.problem--answer .problem__icon {
-  background: rgba(53, 168, 117, 0.2);
-  color: var(--green-text);
-}
-.problem--answer p {
-  color: var(--text);
-}
-
-/* ------------------------------------------------------------------ */
 /* Budget du jour : le calcul                                          */
 /* ------------------------------------------------------------------ */
 .calc-steps {
@@ -316,154 +273,8 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Bento des fonctionnalités                                           */
-/* ------------------------------------------------------------------ */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 30px;
-  border-radius: var(--r-card);
-  border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(41, 68, 56, 0.62), rgba(29, 50, 41, 0.5));
-  overflow: hidden;
-  transition:
-    transform var(--slow) var(--ease),
-    border-color var(--slow) var(--ease),
-    box-shadow var(--slow) var(--ease);
-}
-.tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(400px 200px at 80% 0%, rgba(214, 197, 163, 0.08), transparent 70%);
-  opacity: 0;
-  transition: opacity var(--slow) var(--ease);
-}
-.tile:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-}
-.tile:hover::after {
-  opacity: 1;
-}
-.tile h3 {
-  margin: 20px 0 10px;
-  font-size: 1.3rem;
-}
-.tile p {
-  color: var(--muted);
-}
-.tile__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 20px;
-  color: var(--accent);
-  font-weight: 800;
-  text-decoration: none;
-}
-.tile__link .icon {
-  transition: transform var(--base) var(--ease);
-}
-.tile__link:hover .icon {
-  transform: translateX(4px);
-}
-.tile__link::before {
-  /* Toute la carte est cliquable */
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.tile--wide {
-  grid-column: span 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: center;
-}
-.tile__visual {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  justify-items: center;
-}
-.tile__visual .health-card {
-  width: 100%;
-  max-width: 360px;
-}
-
-/* ------------------------------------------------------------------ */
-/* Étapes                                                              */
-/* ------------------------------------------------------------------ */
-.steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  counter-reset: step;
-}
-.step {
-  position: relative;
-  padding: 32px 28px;
-  border-radius: var(--r-card);
-  border: 1px solid var(--line);
-  background: rgba(24, 43, 36, 0.55);
-}
-.step__num {
-  display: block;
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  background: linear-gradient(180deg, var(--accent), rgba(214, 197, 163, 0.25));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.step h3 {
-  margin: 18px 0 8px;
-  font-size: 1.3rem;
-}
-.step p {
-  color: var(--muted);
-}
-
-/* ------------------------------------------------------------------ */
 /* Dimension ludique                                                   */
 /* ------------------------------------------------------------------ */
-.states {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  max-width: 460px;
-}
-.state {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 16px 10px 10px;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: rgba(29, 50, 41, 0.5);
-}
-.state b {
-  display: block;
-  font-weight: 800;
-}
-.state small {
-  color: var(--muted);
-  font-weight: 600;
-}
 .playground {
   width: 100%;
   max-width: 420px;
@@ -713,14 +524,6 @@
 /* Responsive accueil                                                  */
 /* ------------------------------------------------------------------ */
 @media (max-width: 1080px) {
-  .problems,
-  .bento {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tile--wide,
-  .tile--profiles {
-    grid-column: span 2;
-  }
   .privacy-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -744,25 +547,11 @@
   .hero__scroll {
     display: none;
   }
-  .steps {
-    grid-template-columns: 1fr;
-  }
 }
 @media (max-width: 640px) {
-  .problems,
-  .bento,
   .privacy-grid {
     grid-template-columns: 1fr;
   }
-  .tile--wide,
-  .tile--profiles {
-    grid-column: auto;
-  }
-  .tile--wide {
-    grid-template-columns: 1fr;
-  }
-  .tile,
-  .problem,
   .privacy-point {
     padding: 24px;
   }
@@ -789,10 +578,240 @@
     --phone-w: 264px;
   }
   .calc-step {
-    grid-template-columns: 28px 1fr;
-    padding: 12px 16px 12px 12px;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 14px 0 10px;
+    font-size: 0.95rem;
   }
   .calc-step b {
-    grid-column: 2;
+    font-size: 1rem;
+  }
+  .calc-step--total b {
+    font-size: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Budget du jour : anneau                                             */
+/* ------------------------------------------------------------------ */
+.budget-ring {
+  padding: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(53, 168, 117, 0.14), transparent 70%);
+}
+.budget-ring .ring__content small {
+  font-size: 0.95rem;
+}
+.budget-ring .ring__content strong {
+  font-size: 3rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* L'application en 3 onglets                                          */
+/* ------------------------------------------------------------------ */
+.apptabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  max-width: 980px;
+  margin-inline: auto;
+}
+.apptabs__list {
+  display: grid;
+  gap: 10px;
+}
+.apptabs__tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(24, 43, 36, 0.4);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--base) var(--ease),
+    border-color var(--base) var(--ease),
+    transform var(--base) var(--ease);
+}
+.apptabs__tab:hover {
+  border-color: var(--line-strong);
+}
+.apptabs__tab[aria-selected='true'] {
+  border-color: var(--accent);
+  background: rgba(41, 68, 56, 0.75);
+}
+.apptabs__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--accent);
+  transition:
+    background-color var(--base) var(--ease),
+    color var(--base) var(--ease);
+}
+.apptabs__tab[aria-selected='true'] .apptabs__icon {
+  background: var(--accent);
+  color: var(--bg);
+}
+.apptabs__text strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.apptabs__text small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.apptabs__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.apptabs__screen {
+  position: absolute;
+  inset: 42px 0 0;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 360ms var(--ease),
+    transform 480ms var(--ease);
+  pointer-events: none;
+}
+.apptabs__screen.is-active {
+  opacity: 1;
+  transform: none;
+}
+.apptabs__screen .app-screen {
+  height: 100%;
+}
+.apptabs__caption {
+  display: none;
+}
+.apptabs__more {
+  margin-top: 22px;
+}
+.apptabs__also {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--muted);
+}
+.apptabs__also a {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* ------------------------------------------------------------------ */
+/* Visages et bandeau confidentialité                                  */
+/* ------------------------------------------------------------------ */
+.faces {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+}
+.faces li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 72px;
+  text-align: center;
+}
+.faces small {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.privacy-strip {
+  padding-block: 8px 24px;
+}
+.privacy-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(24, 43, 36, 0.5);
+  max-width: 980px;
+}
+.privacy-strip__inner p {
+  flex: 1 1 320px;
+  color: var(--muted);
+}
+.privacy-strip__inner strong {
+  color: var(--text);
+}
+.privacy-strip__inner .more-link {
+  margin-top: 0;
+}
+.privacy-strip__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(53, 168, 117, 0.14);
+  color: var(--green-text);
+}
+.cta .more-link {
+  margin-top: 30px;
+}
+
+@media (max-width: 899px) {
+  .apptabs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .apptabs__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: rgba(24, 43, 36, 0.5);
+  }
+  .apptabs__tab {
+    justify-content: center;
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 17px;
+    background: transparent;
+  }
+  .apptabs__tab[aria-selected='true'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .apptabs__icon,
+  .apptabs__text small {
+    display: none;
+  }
+  .apptabs__text strong {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .apptabs__caption {
+    display: block;
+    margin-top: 18px;
+    max-width: 320px;
+    text-align: center;
+    color: var(--muted);
+  }
+  /* Sur mobile, le calcul suffit : l'anneau ferait doublon. */
+  .budget-ring {
+    display: none;
   }
 }

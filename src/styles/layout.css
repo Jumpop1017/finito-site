@@ -98,7 +98,8 @@
   order: 2;
 }
 .split > *,
-.feature__inner > *,
+.chapter__inner > *,
+.apptabs > *,
 .hero__inner > *,
 .tile--wide > *,
 .contact > *,

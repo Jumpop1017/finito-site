@@ -6,6 +6,7 @@
 import { initContactForm } from './contact';
 import { initPlayground, initSimulator } from './demos';
 import { formatEUR } from './money';
+import { initAppTabs, initChapterBar, initHashDetails } from './navigation';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -176,6 +177,9 @@ function init() {
   initPlayground();
   initSimulator();
   initContactForm();
+  initAppTabs();
+  initChapterBar();
+  initHashDetails();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

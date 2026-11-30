@@ -69,29 +69,6 @@
 /* ------------------------------------------------------------------ */
 /* Fonctionnalités                                                     */
 /* ------------------------------------------------------------------ */
-.feature {
-  padding-block: clamp(56px, 8vw, 110px);
-  border-top: 1px solid var(--line);
-}
-.feature__inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
-}
-.feature--reverse .feature__text {
-  order: 2;
-}
-.feature__title {
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-}
-.feature__desc {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 1.1rem;
-}
 .feature__pb {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -124,11 +101,6 @@
 .feature__pb dd {
   margin: 0;
   font-size: 0.96rem;
-}
-.feature__visual {
-  display: flex;
-  justify-content: center;
-  transform: translate3d(0, var(--py, 0), 0);
 }
 .ticks {
   list-style: none;
@@ -601,12 +573,6 @@ tbody tr:last-child > * {
   }
 }
 @media (max-width: 899px) {
-  .feature__inner {
-    grid-template-columns: 1fr;
-  }
-  .feature--reverse .feature__text {
-    order: 0;
-  }
   .simulator {
     grid-template-columns: 1fr;
   }
@@ -631,5 +597,237 @@ tbody tr:last-child > * {
 @media (min-width: 961px) {
   .page-hero--legal .container > * {
     margin-left: 280px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fonctionnalités en chapitres                                        */
+/* ------------------------------------------------------------------ */
+.chapter-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  padding-block: 10px;
+  background: rgba(24, 43, 36, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-block: 1px solid var(--line);
+}
+.chapter-bar ol {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chapter-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--base) var(--ease),
+    color var(--base) var(--ease),
+    border-color var(--base) var(--ease);
+}
+.chapter-bar__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tint);
+  font-size: 0.85rem;
+}
+.chapter-bar a:hover {
+  border-color: var(--accent);
+}
+.chapter-bar a[aria-current='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.chapter-bar a[aria-current='true'] .chapter-bar__num {
+  background: rgba(24, 43, 36, 0.15);
+}
+.chapter {
+  padding-block: clamp(56px, 8vw, 110px);
+  scroll-margin-top: calc(var(--header-h) + 70px);
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+.chapter__sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 90px);
+  display: flex;
+  justify-content: center;
+}
+.chapter__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.feature-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+.feature-item {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(29, 50, 41, 0.55);
+  scroll-margin-top: calc(var(--header-h) + 80px);
+  transition:
+    border-color var(--base) var(--ease),
+    background-color var(--base) var(--ease);
+  interpolate-size: allow-keywords;
+}
+.feature-item[open] {
+  border-color: var(--line-strong);
+  background: rgba(41, 68, 56, 0.55);
+}
+.feature-item summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 24px;
+}
+.feature-item summary::-webkit-details-marker {
+  display: none;
+}
+.feature-item__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.feature-item__head {
+  flex: 1;
+  min-width: 0;
+}
+.feature-item__head strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.feature-item__head small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.feature-item__toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  transition: transform var(--slow) var(--ease);
+}
+.feature-item[open] .feature-item__toggle {
+  transform: rotate(180deg);
+}
+.feature-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--slow) var(--ease),
+    content-visibility var(--slow) allow-discrete;
+}
+.feature-item[open]::details-content {
+  block-size: auto;
+}
+.feature-item__body {
+  padding: 0 20px 22px 76px;
+  color: var(--muted);
+}
+.feature-item__body .feature__pb {
+  margin-top: 18px;
+}
+.feature-item__body .ticks {
+  margin-top: 16px;
+}
+.feature-item__visual {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+.simulation-demo {
+  margin-top: 32px;
+}
+.simulation-demo .simulator {
+  grid-template-columns: 1fr;
+}
+.simulator__intro {
+  color: var(--muted);
+}
+.simulator__intro b {
+  color: var(--text);
+}
+.simulator__legend {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.ticks--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 899px) {
+  .chapter__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Sur mobile, la liste suffit : le téléphone est déjà sur l'accueil. */
+  .chapter__visual {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .feature-item__body {
+    padding: 0 18px 20px;
+  }
+  .ticks--grid {
+    grid-template-columns: 1fr;
+  }
+  .chapter-bar ol {
+    gap: 6px;
+  }
+  .chapter-bar li {
+    flex: 1;
+  }
+  .chapter-bar a {
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+    padding: 0 10px 0 6px;
+    font-size: 0.92rem;
+  }
+  .chapter-bar__num {
+    width: 24px;
+    height: 24px;
   }
 }

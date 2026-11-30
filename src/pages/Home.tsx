@@ -1,30 +1,29 @@
-import { BankCard, HealthCard, PhoneFrame, PixelFace, TodayScreen, type Level } from '../components/AppUI';
-import { FaqList } from '../components/Faq';
+import { LiquidRing, MonthScreen, PixelFace, SimulateScreen, TodayScreen, type Level } from '../components/AppUI';
 import { Icon, type IconName } from '../components/Icon';
 import { MoreLink, SectionHead } from '../components/Layout';
 import { StoreButtons } from '../components/StoreButtons';
 import { config, href } from '../config';
-import { ALL_FAQ } from '../content/faq';
 import { formatEUR, sample } from '../lib/format';
 
-const soon = config.bankSync === 'soon';
-
+/**
+ * Accueil en 5 blocs, une idée par bloc :
+ * 1. Héros · 2. Le budget du jour · 3. L'app en 3 onglets · 4. Le visage (+ confidentialité en une ligne) · 5. Appel final.
+ * Le détail vit sur les pages Fonctionnalités, Confidentialité et FAQ.
+ */
 export function Home() {
   return (
     <>
       <Hero />
-      <Problems />
       <DailyBudget />
-      <Features />
-      <HowItWorks />
+      <AppTabs />
       <Playful />
-      <Privacy />
-      <HomeFaq />
       <FinalCta />
     </>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* 1. Héros                                                            */
 /* ------------------------------------------------------------------ */
 
 function Hero() {
@@ -37,39 +36,37 @@ function Hero() {
       </div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow reveal">Application de budget personnel · iPhone et Android</p>
+          <p className="eyebrow reveal">Application de budget · iPhone et Android</p>
           <h1 id="hero-title" className="hero__title reveal" style={{ ['--d' as string]: '80ms' }}>
             Sache combien tu peux dépenser <em>aujourd’hui</em>.
           </h1>
           <p className="lead reveal" style={{ ['--d' as string]: '160ms' }}>
-            FINITO met de côté tes prélèvements jusqu’à la paie et partage le reste en un budget du jour. Un seul chiffre à
-            regarder, et ta fin de mois reste sous contrôle.
+            Un seul chiffre à regarder, et ta fin de mois reste sous contrôle.
           </p>
           <div className="hero__actions reveal" id="telecharger" style={{ ['--d' as string]: '240ms' }}>
             <StoreButtons />
-            <a className="btn btn--ghost" href={href('/fonctionnalites/')}>
-              Voir les fonctionnalités
-              <Icon name="arrowRight" size={18} />
-            </a>
           </div>
           <ul className="hero__proof reveal" style={{ ['--d' as string]: '320ms' }}>
             <li>
-              <Icon name="check" size={16} /> Sans compte à créer
+              <Icon name="check" size={16} /> Sans compte
             </li>
             <li>
               <Icon name="check" size={16} /> Sans publicité
             </li>
             <li>
-              <Icon name="check" size={16} /> Données gardées sur ton téléphone
+              <Icon name="check" size={16} /> Données sur ton téléphone
             </li>
           </ul>
         </div>
 
         <div className="hero__visual" data-tilt>
           <div className="hero__phone reveal reveal--rise" style={{ ['--d' as string]: '120ms' }} data-parallax="-0.06">
-            <PhoneFrame label="L’écran Aujourd’hui de FINITO : il te reste 24,50 € sur un budget du jour de 38,00 €.">
-              <TodayScreen id="hero" />
-            </PhoneFrame>
+            <figure className="phone" role="img" aria-label="L’écran Aujourd’hui de FINITO : il te reste 24,50 € sur un budget du jour de 38,00 €.">
+              <div className="phone__screen" aria-hidden="true">
+                <PhoneChrome />
+                <TodayScreen id="hero" />
+              </div>
+            </figure>
           </div>
           <div className="float float--a reveal" style={{ ['--d' as string]: '420ms' }} data-parallax="0.12" aria-hidden="true">
             <div className="float__card">
@@ -91,112 +88,64 @@ function Hero() {
               </span>
             </div>
           </div>
-          <div className="float float--c reveal" style={{ ['--d' as string]: '660ms' }} data-parallax="0.08" aria-hidden="true">
-            <div className="float__card">
-              <span className="float__icon">
-                <Icon name="calendar" size={18} />
-              </span>
-              <span>
-                <small>Prochain prélèvement</small>
-                <b>Forfait mobile · 1 déc.</b>
-              </span>
-            </div>
-          </div>
         </div>
       </div>
-      <a className="hero__scroll" href="#pourquoi" aria-label="Découvrir pourquoi FINITO">
+      <a className="hero__scroll" href="#budget" aria-label="Découvrir le budget du jour">
         <Icon name="arrowDown" size={18} />
       </a>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-
-const PROBLEMS: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'receipt', title: 'Les dépenses filent', text: 'Un café, un plein, une course en plus : sans suivi, on ne sait plus où on en est.' },
-  { icon: 'eyeOff', title: 'Le solde ment un peu', text: 'Il ne dit pas ce qui va encore partir en prélèvements avant la paie.' },
-  { icon: 'clock', title: 'La fin de mois surprend', text: 'Difficile d’anticiper un achat quand on ne voit pas les jours qui restent.' },
-  { icon: 'scale', title: 'L’argent est mal réparti', text: 'Trop au début du mois, plus rien à la fin. Le classique.' },
-  { icon: 'chart', title: 'Les applis compliquent', text: 'Tableaux, graphiques, catégories à remplir : on abandonne au bout d’une semaine.' },
-];
-
-function Problems() {
+function PhoneChrome() {
   return (
-    <section className="section" id="pourquoi" aria-labelledby="pourquoi-title">
-      <div className="container">
-        <SectionHead
-          id="pourquoi-title"
-          eyebrow="Pourquoi FINITO ?"
-          title={
-            <>
-              Ton solde ne te dit pas
-              <br /> ce que tu peux dépenser.
-            </>
-          }
-          lead="FINITO, si. Pas de tableaux à remplir ni de graphiques à décrypter : une réponse claire, chaque jour, à partir de ce que tu as vraiment."
-        />
-        <div className="problems">
-          {PROBLEMS.map((p, i) => (
-            <article key={p.title} className="problem reveal" style={{ ['--d' as string]: `${i * 70}ms` }}>
-              <span className="problem__icon">
-                <Icon name={p.icon} size={22} />
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </article>
-          ))}
-          <article className="problem problem--answer reveal" style={{ ['--d' as string]: '350ms' }}>
-            <span className="problem__icon">
-              <Icon name="sparkles" size={22} />
-            </span>
-            <h3>La réponse FINITO</h3>
-            <p>Un budget du jour, recalculé à chaque dépense, qui protège ta fin de mois.</p>
-          </article>
-        </div>
+    <>
+      <div className="phone__island" />
+      <div className="phone__status">
+        <span className="num">9:41</span>
+        <span className="phone__status-icons">
+          <i />
+          <i />
+          <i />
+        </span>
       </div>
-    </section>
+    </>
   );
 }
 
 /* ------------------------------------------------------------------ */
+/* 2. Le budget du jour                                                */
+/* ------------------------------------------------------------------ */
 
 function DailyBudget() {
-  const steps = [
-    { label: 'Argent au début de la journée', value: 32000, sign: '' },
-    { label: 'Prélèvements prévus avant la paie', value: -5400, sign: '−' },
-    { label: 'Disponible jusqu’à la paie', value: 26600, sign: '=' },
+  const lines = [
+    { sign: '', label: 'Ton argent aujourd’hui', value: formatEUR(32000), count: 32000, tone: '' },
+    { sign: '−', label: 'Prélèvements avant la paie', value: formatEUR(-5400), count: -5400, tone: 'neg' },
+    { sign: '÷', label: 'Jours jusqu’à la paie', value: '7 jours', count: undefined, tone: '' },
   ];
   return (
-    <section className="section section--band" aria-labelledby="budget-title">
+    <section className="section section--band" id="budget" aria-labelledby="budget-title">
       <div className="container split">
         <div>
           <SectionHead
             id="budget-title"
             eyebrow="Le cœur de FINITO"
             title="Le budget du jour."
-            lead="Un montant indicatif qui te dit combien tu peux dépenser aujourd’hui. Il est calculé à partir de ton argent, de tes prélèvements et de la date de ta paie — rien d’autre à surveiller."
+            lead="Dépense moins aujourd’hui, il augmente demain. Dépense plus, il baisse. Ta fin de mois est toujours protégée."
           />
           <ol className="calc-steps">
-            {steps.map((s, i) => (
-              <li key={s.label} className="calc-step reveal" style={{ ['--d' as string]: `${i * 110}ms` }}>
+            {lines.map((l, i) => (
+              <li key={l.label} className="calc-step reveal" style={{ ['--d' as string]: `${i * 110}ms` }}>
                 <span className="calc-step__sign" aria-hidden="true">
-                  {s.sign}
+                  {l.sign}
                 </span>
-                <span className="calc-step__label">{s.label}</span>
-                <b className={['num', s.value < 0 ? 'neg' : ''].join(' ')} data-count={s.value}>
-                  {formatEUR(s.value)}
+                <span className="calc-step__label">{l.label}</span>
+                <b className={['num', l.tone].filter(Boolean).join(' ')} data-count={l.count}>
+                  {l.value}
                 </b>
               </li>
             ))}
-            <li className="calc-step reveal" style={{ ['--d' as string]: '330ms' }}>
-              <span className="calc-step__sign" aria-hidden="true">
-                ÷
-              </span>
-              <span className="calc-step__label">Jours jusqu’à la paie, jour de paie inclus</span>
-              <b className="num">7 jours</b>
-            </li>
-            <li className="calc-step calc-step--total reveal" style={{ ['--d' as string]: '440ms' }}>
+            <li className="calc-step calc-step--total reveal" style={{ ['--d' as string]: '330ms' }}>
               <span className="calc-step__sign" aria-hidden="true">
                 =
               </span>
@@ -206,17 +155,15 @@ function DailyBudget() {
               </b>
             </li>
           </ol>
-          <p className="note reveal">
-            Exemple : 25,00 € dépensés sur un budget de 16,00 € ? Le dépassement est repris sur les jours suivants, et la ligne
-            « Dès demain » te montre aussitôt ton nouveau budget par jour.
-          </p>
-          <MoreLink to="/fonctionnalites/#budget-du-jour">Tout savoir sur le budget du jour</MoreLink>
+          <MoreLink to="/fonctionnalites/#budget-du-jour">Comment c’est calculé</MoreLink>
         </div>
         <div className="split__visual">
-          <div className="reveal reveal--rise" data-parallax="-0.05">
-            <PhoneFrame label="Exemple d’écran : après 13,50 € de dépenses, il reste 24,50 € pour la journée." className="phone--tilt-left">
-              <TodayScreen id="budget" />
-            </PhoneFrame>
+          <div className="budget-ring reveal reveal--rise" data-parallax="-0.05">
+            <LiquidRing id="budget" size={280} stroke={14} ratio={0.9}>
+              <small>Aujourd’hui</small>
+              <strong className="num">{formatEUR(sample.dailyBudgetCents)}</strong>
+              <small>à dépenser</small>
+            </LiquidRing>
           </div>
         </div>
       </div>
@@ -225,140 +172,95 @@ function DailyBudget() {
 }
 
 /* ------------------------------------------------------------------ */
-
-function Features() {
-  return (
-    <section className="section" aria-labelledby="features-title">
-      <div className="container">
-        <SectionHead
-          id="features-title"
-          eyebrow="Fonctionnalités"
-          title="Tout ce qu’il faut. Rien de plus."
-          lead="Trois onglets — Aujourd’hui, Mois et Simuler — et un bouton « + » pour noter une dépense en quelques secondes."
-          center
-        />
-        <div className="bento">
-          <article className="tile tile--wide reveal">
-            <div className="tile__text">
-              <span className="tile__icon">
-                <Icon name="smile" />
-              </span>
-              <h3>Santé du budget</h3>
-              <p>Une note de 0 à 100 % et un petit visage qui change d’humeur avec ton rythme de dépenses.</p>
-            </div>
-            <div className="tile__visual">
-              <HealthCard percent={86} level="good" label="En forme" />
-              <HealthCard percent={38} level="warning" label="Moli anlè sa…" />
-            </div>
-          </article>
-          <article className="tile reveal" style={{ ['--d' as string]: '80ms' }}>
-            <span className="tile__icon">
-              <Icon name="scale" />
-            </span>
-            <h3>Simulation d’achat</h3>
-            <p>Teste jusqu’à 5 achats avant de les faire. Verdict immédiat, sans toucher à ton vrai budget.</p>
-            <a className="tile__link" href={href('/fonctionnalites/#simulation')}>
-              Découvrir <Icon name="arrowRight" size={16} />
-            </a>
-          </article>
-          <article className="tile reveal" style={{ ['--d' as string]: '160ms' }}>
-            <span className="tile__icon">
-              <Icon name="calendar" />
-            </span>
-            <h3>Calendrier du mois</h3>
-            <p>Dépenses, prélèvements et revenus jour par jour, et les échéances des 30 prochains jours.</p>
-            <a className="tile__link" href={href('/fonctionnalites/#calendrier')}>
-              Découvrir <Icon name="arrowRight" size={16} />
-            </a>
-          </article>
-          <article className="tile reveal" style={{ ['--d' as string]: '80ms' }}>
-            <span className="tile__icon">
-              <Icon name="repeat" />
-            </span>
-            <h3>Charges fixes</h3>
-            <p>Loyer, abonnements, assurances, crédits, factures : déduits automatiquement le jour venu.</p>
-            <a className="tile__link" href={href('/fonctionnalites/#charges-fixes')}>
-              Découvrir <Icon name="arrowRight" size={16} />
-            </a>
-          </article>
-          <article className="tile reveal" style={{ ['--d' as string]: '160ms' }}>
-            <span className="tile__icon">
-              <Icon name="wallet" />
-            </span>
-            <h3>Revenus et paie variable</h3>
-            <p>Ta paie ne tombe pas toujours le même jour ? Choisis sa vraie date, mois par mois.</p>
-            <a className="tile__link" href={href('/fonctionnalites/#revenus')}>
-              Découvrir <Icon name="arrowRight" size={16} />
-            </a>
-          </article>
-          <article className="tile tile--profiles reveal" style={{ ['--d' as string]: '240ms' }}>
-            <span className="tile__icon">
-              <Icon name="users" />
-            </span>
-            <h3>Jusqu’à 3 profils</h3>
-            <p>Perso, couple, pro : chaque profil a son solde, ses dépenses et son historique.</p>
-            <a className="tile__link" href={href('/fonctionnalites/#profils')}>
-              Découvrir <Icon name="arrowRight" size={16} />
-            </a>
-          </article>
-          <article className="tile tile--wide reveal">
-            <div className="tile__text">
-              <span className="tile__icon">
-                <Icon name="bank" />
-              </span>
-              <h3>
-                Connexion bancaire facultative {soon ? <span className="badge">Bientôt</span> : null}
-              </h3>
-              <p>
-                Ton solde et tes opérations mis à jour tout seuls, via Powens. Tu te connectes chez Powens : FINITO ne voit jamais
-                tes identifiants bancaires.
-              </p>
-            </div>
-            <div className="tile__visual tile__visual--bank">
-              <BankCard soon={soon} />
-            </div>
-          </article>
-        </div>
-        <div className="center-row">
-          <a className="btn btn--ghost" href={href('/fonctionnalites/')}>
-            Voir toutes les fonctionnalités
-            <Icon name="arrowRight" size={18} />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/* 3. L'app en 3 onglets                                               */
 /* ------------------------------------------------------------------ */
 
-function HowItWorks() {
-  const steps = [
-    {
-      title: 'Indique ton solde',
-      text: soon
-        ? 'L’argent sur ton compte aujourd’hui. C’est tout ce qu’il faut pour commencer.'
-        : 'L’argent sur ton compte aujourd’hui, ou connecte ta banque pour qu’il se mette à jour tout seul.',
-    },
-    { title: 'Indique ta paie', text: 'Le jour où elle tombe et, si tu veux, son montant habituel. FINITO répartit ton argent jusqu’à cette date.' },
-    { title: 'Note tes dépenses', text: 'Un « + », un montant, une catégorie. Ton budget du jour et la santé de ton budget se recalculent aussitôt.' },
-  ];
+const TABS: { id: string; title: string; text: string; icon: IconName; label: string; link: string }[] = [
+  {
+    id: 'today',
+    title: 'Aujourd’hui',
+    text: 'Ton budget du jour et la santé de ton budget, d’un coup d’œil.',
+    icon: 'home',
+    label: 'Écran Aujourd’hui : il te reste 24,50 € sur 38,00 €, santé du budget en forme.',
+    link: '/fonctionnalites/#aujourdhui',
+  },
+  {
+    id: 'month',
+    title: 'Mois',
+    text: 'Ton mois jour par jour : dépenses, charges fixes et revenus.',
+    icon: 'calendar',
+    label: 'Écran Mois : calendrier de novembre et échéances à venir.',
+    link: '/fonctionnalites/#mois',
+  },
+  {
+    id: 'simulate',
+    title: 'Simuler',
+    text: 'Teste un achat avant de le faire. Verdict immédiat.',
+    icon: 'scale',
+    label: 'Écran Simuler : 121,00 € d’achats, il reste 52 % du budget, ça passe.',
+    link: '/fonctionnalites/#simuler',
+  },
+];
+
+function AppTabs() {
   return (
-    <section className="section section--band" aria-labelledby="how-title">
+    <section className="section" aria-labelledby="tabs-title">
       <div className="container">
-        <SectionHead id="how-title" eyebrow="Comment ça marche ?" title="Prêt en moins d’une minute." center />
-        <ol className="steps">
-          {steps.map((s, i) => (
-            <li key={s.title} className="step reveal" style={{ ['--d' as string]: `${i * 120}ms` }}>
-              <span className="step__num num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="note note--center reveal">
-          Envie de voir avant de commencer ? Au premier lancement, « Voir avec des données d’exemple » remplit l’app avec un exemple
-          complet.
+        <SectionHead id="tabs-title" eyebrow="L’application" title="Tout tient en 3 onglets." center />
+        <div className="apptabs" data-apptabs>
+          <div className="apptabs__list reveal" role="tablist" aria-label="Onglets de l’application">
+            {TABS.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                id={`apptab-${t.id}`}
+                className="apptabs__tab"
+                aria-selected={i === 0}
+                aria-controls="apptabs-panel"
+                tabIndex={i === 0 ? 0 : -1}
+                data-tab={i}
+                data-label={t.label}
+                data-link={href(t.link)}
+              >
+                <span className="apptabs__icon">
+                  <Icon name={t.icon} size={20} />
+                </span>
+                <span className="apptabs__text">
+                  <strong>{t.title}</strong>
+                  <small>{t.text}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="apptabs__panel reveal reveal--rise" id="apptabs-panel" role="tabpanel" aria-labelledby="apptab-today">
+            <figure className="phone" role="img" aria-label={TABS[0].label} data-apptabs-phone>
+              <div className="phone__screen" aria-hidden="true">
+                <PhoneChrome />
+                <div className="apptabs__screen is-active" data-screen="0">
+                  <TodayScreen id="tabs" />
+                </div>
+                <div className="apptabs__screen" data-screen="1">
+                  <MonthScreen />
+                </div>
+                <div className="apptabs__screen" data-screen="2">
+                  <SimulateScreen />
+                </div>
+              </div>
+            </figure>
+            <p className="apptabs__caption" data-apptabs-caption>
+              {TABS[0].text}
+            </p>
+            <a className="more-link apptabs__more" href={href(TABS[0].link)} data-apptabs-link>
+              Voir le détail
+              <Icon name="arrowRight" size={18} />
+            </a>
+          </div>
+        </div>
+        <p className="apptabs__also reveal">
+          Et aussi : charges fixes, revenus, jusqu’à 3 profils
+          {config.bankSync === 'soon' ? ', connexion bancaire (bientôt)' : ', connexion bancaire'}.{' '}
+          <a href={href('/fonctionnalites/')}>Toutes les fonctionnalités</a>
         </p>
       </div>
     </section>
@@ -366,43 +268,55 @@ function HowItWorks() {
 }
 
 /* ------------------------------------------------------------------ */
+/* 4. Le visage                                                        */
+/* ------------------------------------------------------------------ */
 
-const STATES: { level: Level; label: string; range: string; finito?: boolean }[] = [
-  { level: 'good', label: 'En forme', range: '80 % et plus' },
-  { level: 'good', label: 'Dans le bon', range: '50 à 79 %' },
-  { level: 'warning', label: 'Moli anlè sa…', range: '25 à 49 %' },
-  { level: 'danger', label: 'Critique', range: '1 à 24 %' },
-  { level: 'danger', label: 'Finito', range: '0 %', finito: true },
+const STATES: { level: Level; label: string; finito?: boolean }[] = [
+  { level: 'good', label: 'En forme' },
+  { level: 'good', label: 'Dans le bon' },
+  { level: 'warning', label: 'Moli anlè sa…' },
+  { level: 'danger', label: 'Critique' },
+  { level: 'danger', label: 'Finito', finito: true },
 ];
 
 function Playful() {
   return (
-    <section className="section" aria-labelledby="fun-title">
-      <div className="container split split--reverse">
-        <div>
-          <SectionHead
-            id="fun-title"
-            eyebrow="Une gestion qui donne envie"
-            title="Ton budget a une tête."
-            lead="Un petit visage réagit à chacune de tes dépenses : il sourit quand tout va bien, fait la moue quand ça se tend, et finit les yeux en croix quand il n’y a plus rien. Simple, parlant, et franchement plus sympa qu’un tableau."
-          />
-          <ul className="states">
-            {STATES.map((s, i) => (
-              <li key={s.label} className="state reveal" style={{ ['--d' as string]: `${i * 70}ms` }}>
-                <PixelFace level={s.level} size={44} finito={s.finito} />
-                <span>
-                  <b style={{ color: s.finito ? '#e58378' : undefined }}>{s.label}</b>
-                  <small>{s.range}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
+    <>
+      <section className="section section--band" aria-labelledby="fun-title">
+        <div className="container split split--reverse">
+          <div>
+            <SectionHead
+              id="fun-title"
+              eyebrow="Santé du budget"
+              title="Ton budget a une tête."
+              lead="Il sourit quand tout va bien, fait la moue quand ça se tend, et finit les yeux en croix quand il n’y a plus rien."
+            />
+            <ul className="faces reveal" aria-label="Les 5 humeurs de la santé du budget">
+              {STATES.map((s) => (
+                <li key={s.label}>
+                  <PixelFace level={s.level} size={48} finito={s.finito} />
+                  <small>{s.label}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="split__visual">
+            <Playground />
+          </div>
         </div>
-        <div className="split__visual">
-          <Playground />
+      </section>
+      <section className="privacy-strip" aria-label="Confidentialité">
+        <div className="container privacy-strip__inner reveal">
+          <span className="privacy-strip__icon">
+            <Icon name="lock" size={20} />
+          </span>
+          <p>
+            <strong>Tes données restent sur ton téléphone.</strong> Sans compte, sans publicité, sans pistage.
+          </p>
+          <MoreLink to="/securite/">En savoir plus</MoreLink>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
@@ -426,7 +340,7 @@ function Playground() {
         </span>
       </p>
       <label className="playground__label" htmlFor="pg-range">
-        Dépensé aujourd’hui sur un budget du jour de {formatEUR(sample.dailyBudgetCents)}
+        Dépensé aujourd’hui sur un budget de {formatEUR(sample.dailyBudgetCents)}
       </label>
       <input
         id="pg-range"
@@ -445,68 +359,13 @@ function Playground() {
         </b>
         <span data-pg-left>Il te reste {formatEUR(2450)}</span>
       </p>
-      <p className="playground__hint">Démonstration basée sur la note « Aujourd’hui » de la santé du budget.</p>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-
-function Privacy() {
-  const points: { icon: IconName; title: string; text: string }[] = [
-    { icon: 'phone', title: 'Tes données restent sur ton téléphone', text: 'Solde, dépenses, charges, revenus : tout est enregistré dans l’app, sur ton appareil.' },
-    { icon: 'user', title: 'Aucun compte à créer', text: 'Ni nom, ni e-mail, ni mot de passe. Tu ouvres l’app, tu commences.' },
-    { icon: 'eyeOff', title: 'Ni publicité, ni pistage', text: 'Aucune régie, aucun outil de mesure d’audience. Aucune donnée vendue ou partagée.' },
-    {
-      icon: 'lock',
-      title: 'Ta banque, seulement si tu veux',
-      text: 'Connexion facultative via Powens, établissement de paiement agréé. Tes identifiants bancaires ne passent jamais par FINITO.',
-    },
-  ];
-  return (
-    <section className="section section--band" aria-labelledby="privacy-title">
-      <div className="container">
-        <SectionHead
-          id="privacy-title"
-          eyebrow="Confidentialité"
-          title="Tes finances, c’est privé."
-          lead="FINITO a été pensée pour en savoir le moins possible sur toi."
-          center
-        />
-        <div className="privacy-grid">
-          {points.map((p, i) => (
-            <article key={p.title} className="privacy-point reveal" style={{ ['--d' as string]: `${i * 80}ms` }}>
-              <span className="privacy-point__icon">
-                <Icon name={p.icon} size={22} />
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="center-row">
-          <MoreLink to="/securite/">Ce que FINITO fait exactement de tes données</MoreLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/* 5. Appel final                                                      */
 /* ------------------------------------------------------------------ */
-
-function HomeFaq() {
-  return (
-    <section className="section" aria-labelledby="faq-title">
-      <div className="container container--narrow">
-        <SectionHead id="faq-title" eyebrow="FAQ" title="Questions fréquentes" center />
-        <FaqList items={ALL_FAQ.filter((f) => f.home)} />
-        <div className="center-row">
-          <MoreLink to="/faq/">Toutes les questions</MoreLink>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function FinalCta() {
   return (
@@ -519,14 +378,12 @@ function FinalCta() {
         <p className="lead reveal" style={{ ['--d' as string]: '80ms' }}>
           {config.appStoreUrl || config.playStoreUrl
             ? 'Télécharge FINITO et découvre ton budget du jour en moins d’une minute.'
-            : 'FINITO arrive bientôt sur iPhone et Android. Une question d’ici là ? Écris-nous.'}
+            : 'FINITO arrive bientôt sur iPhone et Android.'}
         </p>
         <div className="cta__actions reveal" style={{ ['--d' as string]: '160ms' }}>
           <StoreButtons />
-          <a className="btn btn--ghost" href={href('/contact/')}>
-            Nous contacter
-          </a>
         </div>
+        <MoreLink to="/faq/">Une question ? Consulte la FAQ</MoreLink>
       </div>
     </section>
   );
